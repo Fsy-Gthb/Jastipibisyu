@@ -11,28 +11,29 @@
 <style>
 :root{--orange:#ed8200;--orange2:#f39a21;--green:#173e34;--cream:#fff8ed;--cream2:#fbf1e2;--ink:#181d1a;--muted:#77766f;--line:#e9e1d5;--white:#fffdfa;--ok:#1f6f3d;--warn:#a85d00;--err:#a73535}
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:#fffaf3;color:var(--ink);font-family:"DM Sans",sans-serif}
-button,input,select,textarea{font:inherit}
+button,input,select,textarea{font:inherit;max-width:100%}
 button{cursor:pointer}
 .announcement{min-height:35px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.1px;padding:6px 12px;text-align:center}
 .announcement span{margin-left:8px}
-.nav{height:64px;background:#fffdf9;border-bottom:1px solid #f1e9dc;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1480px)/2),4.2%);gap:16px;position:sticky;top:0;z-index:20}
-.logo{font-family:Outfit,sans-serif;color:var(--orange);font-size:24px;line-height:.78;font-weight:400;letter-spacing:1.5px;text-align:center;min-width:145px;cursor:pointer}
-.logo small{display:block;font-size:19px;letter-spacing:2.5px}
-.navlinks{display:flex;gap:24px;align-items:center}
-.navlinks button{border:0;background:none;font-size:14px;font-weight:600;padding:22px 0;color:#222;white-space:nowrap}
+.nav{min-height:64px;background:#fffdf9;border-bottom:1px solid #f1e9dc;display:flex;align-items:center;justify-content:space-between;padding:8px max(calc((100vw - 1480px)/2),4.2%);gap:12px;position:sticky;top:0;z-index:20}
+.logo{font-family:Outfit,sans-serif;color:var(--orange);font-size:24px;line-height:.82;font-weight:400;letter-spacing:1.5px;text-align:center;min-width:128px;flex-shrink:0;cursor:pointer}
+.logo small{display:block;font-size:18px;letter-spacing:2.2px}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks button{border:0;background:none;font-size:14px;font-weight:600;padding:18px 0;color:#222;white-space:nowrap}
 .navlinks button.active{color:var(--orange);border-bottom:3px solid var(--orange)}
-.navright{display:flex;gap:10px;align-items:center}
-.searchtop{width:240px;border:1px solid #e5ded3;border-radius:30px;padding:9px 15px;background:#fff;font-size:13px}
-.pillbtn{border:1px solid #e5ded3;background:#fffdfa;color:var(--ink);border-radius:24px;padding:8px 13px;font-size:12px;font-weight:700;white-space:nowrap}
+.navright{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:0}
+.searchtop{width:min(240px,100%);min-width:0;border:1px solid #e5ded3;border-radius:30px;padding:8px 14px;background:#fff;font-size:13px}
+.pillbtn{border:1px solid #e5ded3;background:#fffdfa;color:var(--ink);border-radius:24px;padding:8px 12px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0}
 .pillbtn.active{background:var(--green);color:#fff;border-color:var(--green)}
-.iconbtn{border:0;background:transparent;font-size:23px;position:relative;padding:4px}
-.bubble{position:absolute;right:-5px;top:-3px;background:var(--orange);color:white;border-radius:50%;font-size:10px;width:19px;height:19px;display:grid;place-items:center;font-weight:700}
+.iconbtn{border:0;background:transparent;font-size:21px;position:relative;padding:4px 6px;flex-shrink:0}
+.bubble{position:absolute;right:-3px;top:-2px;background:var(--orange);color:white;border-radius:50%;font-size:10px;width:18px;height:18px;display:grid;place-items:center;font-weight:700}
 
-.hero{height:190px;background:radial-gradient(ellipse at 8% 50%,#f8dfc2 0 17%,transparent 17.5%),radial-gradient(ellipse at 62% 80%,#f7e7d3 0 18%,transparent 18.5%),linear-gradient(100deg,#fff4e6,#fff9f0 54%,#f5e3cd);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero{min-height:185px;padding:16px 0;background:radial-gradient(ellipse at 8% 50%,#f8dfc2 0 17%,transparent 17.5%),radial-gradient(ellipse at 62% 80%,#f7e7d3 0 18%,transparent 18.5%),linear-gradient(100deg,#fff4e6,#fff9f0 54%,#f5e3cd);position:relative;overflow:hidden;display:flex;align-items:center}
 .hero:after{content:"";position:absolute;right:5%;bottom:-45px;width:43%;height:235px;background:linear-gradient(90deg,#f1ddc8,#f8ead8);border-radius:50% 50% 0 0;opacity:.55}
 .hero-content{width:min(1480px,91.5%);margin:auto;position:relative;z-index:2}
-.hero h1{font-family:Outfit,sans-serif;font-size:clamp(30px,3.8vw,52px);line-height:1.02;margin:0 0 7px;font-weight:700;letter-spacing:-1.4px;color:#17372e}
+.hero h1{font-family:Outfit,sans-serif;font-size:clamp(28px,3.8vw,52px);line-height:1.05;margin:0 0 7px;font-weight:700;letter-spacing:-1px;color:#17372e}
 .hero p{margin:0;font-size:14px;max-width:650px}
 .hero-art{position:absolute;z-index:3;right:7%;bottom:-12px;width:35%;height:200px;display:flex;align-items:end;justify-content:center;gap:13px}
 .hero-placeholder{font-size:80px;filter:drop-shadow(0 8px 7px #5a402522)}
@@ -41,14 +42,14 @@ button{cursor:pointer}
 .catpill{border:0;border-radius:30px;background:#f5ecdf;padding:10px 18px;white-space:nowrap;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
 .catpill.active{background:var(--orange);color:#fff;box-shadow:0 4px 10px #ed820033}
 
-.content{max-width:1480px;width:93%;margin:0 auto 24px;display:grid;grid-template-columns:258px 1fr;gap:24px}
-.sidebar{padding-top:18px}
+.content{max-width:1480px;width:93%;margin:0 auto 24px;display:grid;grid-template-columns:258px minmax(0,1fr);gap:24px}
+.sidebar{padding-top:18px;min-width:0}
 .filterbox{background:#fffdfa;border:1px solid var(--line);border-radius:13px;padding:17px 18px;box-shadow:0 3px 12px #50371a08}
 .filterbox h3{font-size:15px;margin:0 0 12px}
 .filtergroup{padding-bottom:15px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .filtergroup:last-child{border:0;margin:0;padding:0}
 .checkrow{display:flex;align-items:center;gap:9px;font-size:13px;margin:8px 0;color:#363630;cursor:pointer}
-.checkrow input{accent-color:var(--orange);width:17px;height:17px}
+.checkrow input{accent-color:var(--orange);width:17px;height:17px;flex-shrink:0}
 .voucher{margin-top:12px;background:linear-gradient(110deg,#fff0d9,#f9e2bd);border-radius:13px;padding:16px;position:relative;overflow:hidden}
 .voucher strong{font-size:13px;display:block}
 .voucher p{font-size:11px;margin:4px 0 12px}
@@ -56,7 +57,7 @@ button{cursor:pointer}
 .voucher:after{content:"🎁";position:absolute;right:9px;bottom:4px;font-size:48px;opacity:.24}
 
 .catalogtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 0 13px}
-.catalogtop-right{display:flex;gap:10px;margin-left:auto}
+.catalogtop-right{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
 .selectbtn{border:1px solid #e3dcd1;background:#fffdfa;border-radius:24px;padding:8px 15px;font-size:12px}
 .cataloggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
 .product{border:1px solid #e9e1d6;border-radius:13px;background:#fffdfa;overflow:hidden;box-shadow:0 3px 9px #3a2c1c0a;display:flex;flex-direction:column;min-width:0}
@@ -76,21 +77,21 @@ button{cursor:pointer}
 .addbtn:hover:not(:disabled){background:#d97400}
 .addbtn:disabled{opacity:.45;cursor:not-allowed}
 
-.pagination{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:12px}
+.pagination{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 0;font-size:12px}
 .pages{display:flex;gap:7px}
 .pages button{border:1px solid #e7ded2;background:#fff;border-radius:50%;width:31px;height:31px}
 .pages button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
 
 /* Admin Panel */
-.admin-wrap{max-width:1480px;width:93%;margin:20px auto 36px;display:none}
+.admin-wrap{max-width:1480px;width:93%;margin:18px auto 36px;display:none}
 .admin-wrap.open{display:block}
-.admin-card{background:#fffdfa;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px #3a2c1c0b;margin-bottom:18px}
-.admin-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.admin-card{background:#fffdfa;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px #3a2c1c0b;margin-bottom:16px;min-width:0}
+.admin-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .admin-tabs{display:flex;gap:8px;flex-wrap:wrap}
-.admin-tab{border:1px solid #e2d8c8;background:#f7efe3;color:var(--ink);border-radius:24px;padding:8px 16px;font-size:13px;font-weight:700}
+.admin-tab{border:1px solid #e2d8c8;background:#f7efe3;color:var(--ink);border-radius:24px;padding:8px 14px;font-size:12px;font-weight:700}
 .admin-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
 .admin-grid-2{display:grid;grid-template-columns:1.3fr .9fr;gap:18px;align-items:start}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
 table.tbl{width:100%;border-collapse:collapse;font-size:12px}
 table.tbl th,table.tbl td{padding:10px;border-bottom:1px solid #efe7da;text-align:left;vertical-align:top}
 table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap}
@@ -101,20 +102,20 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
 .badge-ok{display:inline-block;background:#e1f3e8;color:var(--ok);padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700}
 .badge-warn{display:inline-block;background:#fff0d4;color:var(--warn);padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700}
 
-.footer-main{background:#fff2df;border-top:1px solid #f0e4d2;padding:13px 4%;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.footbrand{color:var(--orange);font-family:Outfit;font-size:24px;line-height:.8;cursor:pointer}
+.footer-main{background:#fff2df;border-top:1px solid #f0e4d2;padding:14px 4%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footbrand{color:var(--orange);font-family:Outfit;font-size:24px;line-height:.82;cursor:pointer}
 .footbrand small{display:block;font-size:18px}
-.benefits{display:flex;gap:30px}
+.benefits{display:flex;gap:26px;flex-wrap:wrap}
 .benefit{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600}
-.benefit b{font-size:23px}
+.benefit b{font-size:22px}
 .social{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .social button{border:0;background:var(--green);color:white;border-radius:50%;width:32px;height:32px}
 .chatadmin{border:0;background:var(--green);color:white;border-radius:25px!important;padding:10px 16px!important;font-size:11px;font-weight:700;width:auto!important}
 .copyright{background:var(--green);color:white;padding:12px 4%;display:flex;justify-content:space-between;font-size:11px;gap:10px;flex-wrap:wrap}
 
-#status{display:none;margin:10px auto;max-width:1480px;width:93%;background:#fff3d9;color:#815600;border:1px solid #edcf91;border-radius:10px;padding:10px 13px;font-size:12px}
+#status{display:none;margin:10px auto;max-width:1480px;width:93%;background:#fff3d9;color:#815600;border:1px solid #edcf91;border-radius:10px;padding:10px 13px;font-size:12px;overflow-wrap:anywhere}
 #status.show{display:block}
-#toast{position:fixed;bottom:20px;right:20px;z-index:80;background:var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 8px 20px #00000029;display:none}
+#toast{position:fixed;bottom:20px;right:20px;z-index:80;background:var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 8px 20px #00000029;display:none;max-width:calc(100vw - 32px)}
 #toast.show{display:block}
 
 .modal{display:none;position:fixed;inset:0;background:#1d211dcc;z-index:50;align-items:center;justify-content:center;padding:16px}
@@ -122,7 +123,7 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
 .dialog{background:#fffdfa;border-radius:18px;width:min(540px,100%);padding:20px;max-height:90vh;overflow:auto}
 .dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .dialoghead h2{font-size:18px;margin:0}
-.close{border:0;background:#f3eadf;border-radius:50%;width:32px;height:32px;font-size:18px}
+.close{border:0;background:#f3eadf;border-radius:50%;width:32px;height:32px;font-size:18px;flex-shrink:0}
 .cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
 .qty{display:flex;gap:7px;align-items:center}
 .qty button{border:0;background:#f4eadb;border-radius:7px;width:25px;height:25px}
@@ -133,47 +134,60 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
 .order-result{margin-top:12px;background:#fbf4e8;border:1px solid #eadcc6;border-radius:11px;padding:12px;font-size:12px}
 
 @media(max-width:1100px){
-  .cataloggrid{grid-template-columns:repeat(3,1fr)}
-  .navlinks{gap:16px}
-  .searchtop{width:190px}
+  .cataloggrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .navlinks{gap:14px}
+  .searchtop{width:170px}
   .product-photo{height:170px}
   .admin-grid-2{grid-template-columns:1fr}
 }
-@media(max-width:760px){
-  .nav{padding:0 4%;height:60px}
+@media(max-width:860px){
   .navlinks{display:none}
-  .searchtop{width:min(36vw,180px)}
-  .hero{height:180px}
+}
+@media(max-width:760px){
+  .nav{padding:8px 3.5%;min-height:58px;gap:6px}
+  .logo{min-width:0;font-size:16px;line-height:.88;letter-spacing:.8px}
+  .logo small{font-size:13px;letter-spacing:1.2px}
+  .navright{gap:5px}
+  .searchtop{flex:1 1 88px;max-width:128px;padding:7px 10px;font-size:12px}
+  .pillbtn{padding:7px 9px;font-size:11px}
+  .iconbtn{font-size:19px;padding:2px 4px}
+  .bubble{width:16px;height:16px;font-size:9px;right:-2px;top:-1px}
+  .hero{min-height:155px;padding:14px 0}
   .hero-content{width:91%}
-  .hero p{max-width:62%;font-size:12px}
-  .hero-art{right:1%;width:42%;height:170px}
-  .hero-placeholder{font-size:58px}
-  .content{grid-template-columns:1fr}
-  .sidebar{padding-top:5px}
-  .filterbox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero p{max-width:65%;font-size:12px}
+  .hero-art{right:1%;width:40%;height:155px}
+  .hero-placeholder{font-size:52px}
+  .content{grid-template-columns:1fr;width:93%}
+  .sidebar{padding-top:4px}
+  .filterbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
   .filtergroup{border:0;margin:0;padding:0}
   .voucher{display:none}
   .cataloggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .product-photo{height:150px}
-  .product-name{font-size:12px}
-  .price{font-size:16px}
+  .product-photo{height:145px}
+  .product-name{font-size:12px;min-height:32px}
+  .price{font-size:15px}
   .benefits{display:none}
-  .footer-main{flex-wrap:wrap}
-  .catalogtop{padding-top:8px}
+  .footer-main{padding:12px 4%}
+  .catalogtop{padding-top:6px}
+  .admin-wrap{width:94%;margin:12px auto 28px}
+  .admin-card{padding:14px;border-radius:14px}
   .copyright{font-size:10px}
 }
-@media(max-width:430px){
-  .logo{min-width:88px;font-size:19px}
-  .logo small{font-size:15px}
-  .searchtop{width:32vw}
-  .hero h1{font-size:30px}
+@media(max-width:420px){
+  .nav{padding:8px 3%;gap:4px}
+  .logo{font-size:14px;letter-spacing:.5px}
+  .logo small{font-size:11px;letter-spacing:.9px}
+  .searchtop{flex:1 1 68px;max-width:102px;padding:6px 8px;font-size:11px}
+  .pillbtn{padding:6px 7px;font-size:10.5px}
+  .iconbtn{font-size:18px;padding:2px}
+  .hero h1{font-size:26px}
   .hero-art{opacity:.65}
-  .hero p{max-width:75%}
+  .hero p{max-width:78%}
   .categorybar{width:93%}
-  .catpill{padding:9px 14px}
+  .catpill{padding:8px 13px;font-size:12px}
   .product-photo{height:125px}
   .product-body{padding:8px}
-  .addbtn{font-size:11px}
+  .addbtn{font-size:11px;padding:9px 6px}
 }
 </style>
 </head>
@@ -190,7 +204,7 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
     <button onclick="openTrackModal()">Cek Pesanan</button>
   </nav>
   <div class="navright">
-    <input id="search" class="searchtop" placeholder="⌕ Cari produk di Ibisyu..." oninput="render()">
+    <input id="search" class="searchtop" placeholder="⌕ Cari..." oninput="render()">
     <button class="pillbtn" onclick="openTrackModal()">Cek Resi</button>
     <button class="pillbtn" id="navAdminBtn" onclick="toggleAdminView()">Admin</button>
     <button class="iconbtn" onclick="openCart()" title="Keranjang">🛒<span class="bubble" id="cartcount">0</span></button>
@@ -241,7 +255,7 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
       </div>
     </aside>
 
-    <section>
+    <section style="min-width:0">
       <div class="catalogtop">
         <span class="muted" id="activeFilterLabel">Menampilkan semua kategori</span>
         <div class="catalogtop-right">
@@ -303,7 +317,7 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
     <div id="adminOrdersPanel" class="admin-card">
       <div class="admin-head">
         <h3 style="margin:0">Daftar Pesanan Masuk</h3>
-        <input id="adminOrderSearch" class="searchtop" style="width:240px" placeholder="Cari invoice / nama / WA..." oninput="renderAdminOrders()">
+        <input id="adminOrderSearch" class="searchtop" style="width:min(240px,100%)" placeholder="Cari invoice / nama / WA..." oninput="renderAdminOrders()">
       </div>
       <div class="table-wrap">
         <table class="tbl">
@@ -381,8 +395,8 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
           <label class="muted" style="font-size:12px;font-weight:700;color:var(--ink)">Keterangan</label>
           <textarea id="p_keterangan" class="field" rows="2" placeholder="Catatan harga nett, jadwal PO, dll."></textarea>
 
-          <div style="display:flex;gap:8px">
-            <button class="primary" id="saveProdBtn" onclick="saveProduct()">Simpan Produk</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="primary" style="flex:1;min-width:140px" id="saveProdBtn" onclick="saveProduct()">Simpan Produk</button>
             <button class="btn-sec" onclick="resetProductForm()">Batal</button>
           </div>
         </div>
@@ -451,7 +465,7 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
 
 <script>
 const CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbzZ77rM-RtUeiXEHr3XaPZV5EVLYpSNZk8MZKOJFFCZ5SoUbqCAP17FGYomyClsNInx7Q/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbzuN1aF5fWp5WSG157GLCgj85QvvV50svS3RCSFO4wjvn-hs7rgneMHnPINcK2lE-vUiA/exec",
   ADMIN_WA: "6282299344759",
   DEFAULT_ADMIN_PIN: "123456"
 };
@@ -609,7 +623,7 @@ function updateCounts() {
   $("sidecats").innerHTML = cats.map(c => {
     const checked = category.toLowerCase() === c.toLowerCase() ? "checked" : "";
     const cnt = data.filter(x => ((x.kategori || "Umum").trim() || "Umum") === c).length;
-    return `<label class="checkrow"><input type="checkbox" ${checked} onchange="onSideCatChange(this, '${esc(c).replace(/'/g, "\\'")}')"> ${esc(c)} (${cnt})</label>`;
+    return `<label class="checkrow"><input type="checkbox" ${checked} onchange="onSideCatChange(this, '${esc(c).replace(/'/g, "\'")}')"> ${esc(c)} (${cnt})</label>`;
   }).join("");
 }
 
@@ -1059,7 +1073,7 @@ function renderAdminOrders() {
           <input type="text" class="mini-input" style="min-width:130px" id="ord_resi_${rowDomId}" value="${esc(o.no_resi || "")}" placeholder="Input no. resi">
         </td>
         <td>
-          <button class="btn-save" onclick="saveOrderRow('${esc(rawKey).replace(/'/g, "\\'")}', ${Number(o.rowIndex) || 0}, '${rowDomId}')">Simpan</button>
+          <button class="btn-save" onclick="saveOrderRow('${esc(rawKey).replace(/'/g, "\'")}', ${Number(o.rowIndex) || 0}, '${rowDomId}')">Simpan</button>
         </td>
       </tr>`;
   }).join("") : `<tr><td colspan="7" class="muted">Belum ada pesanan masuk.</td></tr>`;
@@ -1089,7 +1103,7 @@ async function saveOrderRow(invoiceNo, rowIndex, rowDomId) {
 
 function renderAdminCatalog() {
   $("adminCatalogBody").innerHTML = data.length ? data.map(p => {
-    const safeId = esc(p.id).replace(/'/g, "\\'");
+    const safeId = esc(p.id).replace(/'/g, "\'");
     return `
       <tr>
         <td>
@@ -1101,7 +1115,7 @@ function renderAdminCatalog() {
         <td>${esc(p.stok)}</td>
         <td style="white-space:nowrap">
           <button class="btn-sec" onclick="editProduct('${safeId}')">Edit</button>
-          <button class="btn-del" onclick="deleteProduct('${safeId}', '${esc(p.nama).replace(/'/g, "\\'")}')">Hapus</button>
+          <button class="btn-del" onclick="deleteProduct('${safeId}', '${esc(p.nama).replace(/'/g, "\'")}')">Hapus</button>
         </td>
       </tr>`;
   }).join("") : `<tr><td colspan="5" class="muted">Belum ada produk di katalog.</td></tr>`;
