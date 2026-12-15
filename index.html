@@ -951,7 +951,10 @@ async function loginAdmin() {
   btn.disabled = true;
   btn.textContent = "Memverifikasi PIN...";
   try {
-    await postPayload({ action: "admin_login", pin });
+    const check = await jsonp({ action: "admin_login", pin });
+    if (!check || check.status !== "sukses") {
+      throw new Error((check && check.message) || "PIN tidak valid atau deployment Apps Script belum diperbarui.");
+    }
     adminPin = pin;
     sessionStorage.setItem("ibisyu_admin_pin", pin);
     $("adminPinInput").value = "";
@@ -959,6 +962,7 @@ async function loginAdmin() {
     await refreshAdminData();
     toast("Berhasil masuk ke halaman admin.");
   } catch (e) {
+    showStatus("Login admin gagal: " + e.message);
     toast("Login gagal: " + e.message);
   } finally {
     btn.disabled = false;
