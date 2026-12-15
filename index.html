@@ -451,7 +451,7 @@ table.tbl th{background:#fbf4e8;font-weight:700;color:#2c2b27;white-space:nowrap
 
 <script>
 const CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbzuN1aF5fWp5WSG157GLCgj85QvvV50svS3RCSFO4wjvn-hs7rgneMHnPINcK2lE-vUiA/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbzZ77rM-RtUeiXEHr3XaPZV5EVLYpSNZk8MZKOJFFCZ5SoUbqCAP17FGYomyClsNInx7Q/exec",
   ADMIN_WA: "6282299344759",
   DEFAULT_ADMIN_PIN: "123456"
 };
@@ -609,7 +609,7 @@ function updateCounts() {
   $("sidecats").innerHTML = cats.map(c => {
     const checked = category.toLowerCase() === c.toLowerCase() ? "checked" : "";
     const cnt = data.filter(x => ((x.kategori || "Umum").trim() || "Umum") === c).length;
-    return `<label class="checkrow"><input type="checkbox" ${checked} onchange="onSideCatChange(this, '${esc(c).replace(/'/g, "\'")}')"> ${esc(c)} (${cnt})</label>`;
+    return `<label class="checkrow"><input type="checkbox" ${checked} onchange="onSideCatChange(this, '${esc(c).replace(/'/g, "\\'")}')"> ${esc(c)} (${cnt})</label>`;
   }).join("");
 }
 
@@ -958,6 +958,7 @@ async function loginAdmin() {
     adminPin = pin;
     sessionStorage.setItem("ibisyu_admin_pin", pin);
     $("adminPinInput").value = "";
+    hideStatus();
     syncAdminAuthUi();
     await refreshAdminData();
     toast("Berhasil masuk ke halaman admin.");
@@ -1058,7 +1059,7 @@ function renderAdminOrders() {
           <input type="text" class="mini-input" style="min-width:130px" id="ord_resi_${rowDomId}" value="${esc(o.no_resi || "")}" placeholder="Input no. resi">
         </td>
         <td>
-          <button class="btn-save" onclick="saveOrderRow('${esc(rawKey).replace(/'/g, "\'")}', ${Number(o.rowIndex) || 0}, '${rowDomId}')">Simpan</button>
+          <button class="btn-save" onclick="saveOrderRow('${esc(rawKey).replace(/'/g, "\\'")}', ${Number(o.rowIndex) || 0}, '${rowDomId}')">Simpan</button>
         </td>
       </tr>`;
   }).join("") : `<tr><td colspan="7" class="muted">Belum ada pesanan masuk.</td></tr>`;
@@ -1088,7 +1089,7 @@ async function saveOrderRow(invoiceNo, rowIndex, rowDomId) {
 
 function renderAdminCatalog() {
   $("adminCatalogBody").innerHTML = data.length ? data.map(p => {
-    const safeId = esc(p.id).replace(/'/g, "\'");
+    const safeId = esc(p.id).replace(/'/g, "\\'");
     return `
       <tr>
         <td>
@@ -1100,7 +1101,7 @@ function renderAdminCatalog() {
         <td>${esc(p.stok)}</td>
         <td style="white-space:nowrap">
           <button class="btn-sec" onclick="editProduct('${safeId}')">Edit</button>
-          <button class="btn-del" onclick="deleteProduct('${safeId}', '${esc(p.nama).replace(/'/g, "\'")}')">Hapus</button>
+          <button class="btn-del" onclick="deleteProduct('${safeId}', '${esc(p.nama).replace(/'/g, "\\'")}')">Hapus</button>
         </td>
       </tr>`;
   }).join("") : `<tr><td colspan="5" class="muted">Belum ada produk di katalog.</td></tr>`;
